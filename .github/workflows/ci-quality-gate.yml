@@ -1,0 +1,22 @@
+name: CI Quality Gate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - run: npm install
+      - run: npm run test:unit
+      - run: npm run test:integration
+      - run: npm run test:e2e
